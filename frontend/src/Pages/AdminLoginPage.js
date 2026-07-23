@@ -36,14 +36,6 @@ const AdminLoginPage = () => {
       /// 🧹 Clear any previous user login
       localStorage.clear();
 
-      // ✅ Save fresh admin data
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("role", "admin");
-      localStorage.setItem(
-        "user",
-        JSON.stringify({ uid, name, email, role: "admin" })
-      );
-
       // Check if the user is admin
       if (data.role !== "admin") {
         setErrorMsg("Access denied: You are not an admin.");
